@@ -1,0 +1,24 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Configuracion local
+.vscode/
+.env
+
+# Pruebas preliminares
+prueba_usb.py
+
+# Archivos de compilacion
+Debug/
+Release/
+*.o
+*.elf
+*.map
+*.hex
+*.bin
