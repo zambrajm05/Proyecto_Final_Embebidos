@@ -156,7 +156,7 @@ def actualizar_indicador(indicador, encendido):
     )
 
 
-def enviar_comando(comando):
+def enviar_comando(comando, silencioso=False):
 
     if stm32 is None or not stm32.is_open:
         registrar("Primero conecte el STM32")
@@ -184,7 +184,8 @@ def enviar_comando(comando):
             desconectar()
             return None
 
-        registrar(f"TX: {etiqueta} | RX: {respuesta}")
+        if not silencioso or not respuesta.startswith("PCF "):
+            registrar(f"TX: {etiqueta} | RX: {respuesta}")
 
         if respuesta == "LED_1 ON":
             actualizar_indicador(indicador1, True)
@@ -259,6 +260,15 @@ def limpiar_indicadores_pcf():
 
     valor_hex.configure(text="HEX: --")
     valor_bin.configure(text="BIN: --------")
+
+
+def lectura_automatica_i2c():
+    # No mezclar consultas I2C con una transferencia ADC binaria.
+    if (auto_i2c.get() and stm32 is not None and stm32.is_open
+            and direccion_pcf is not None and pestanas.get() == "I2C"
+            and not adc_activo and not adc_pendiente):
+        enviar_comando("I", silencioso=True)
+    ventana.after(250, lectura_automatica_i2c)
 
 
 def escanear_i2c():
@@ -703,6 +713,12 @@ ctk.CTkButton(
     width=110,
     command=lambda: comando_pcf("I")
 ).pack(side="left", padx=5)
+
+auto_i2c = ctk.BooleanVar(value=False)
+ctk.CTkCheckBox(panel_i2c, text="Lectura automática (250 ms)",
+                variable=auto_i2c).pack(pady=3)
+ctk.CTkLabel(panel_i2c, text="0x21: P0 encender | P1 apagar | P2 invertir (entradas protegidas)",
+             text_color="gray").pack(pady=2)
 
 estado_i2c = ctk.CTkLabel(
     panel_i2c,
@@ -1428,4 +1444,5 @@ ventana.protocol("WM_DELETE_WINDOW", cerrar)
 actualizar_puertos()
 registrar("Estación de control iniciada")
 
+ventana.after(250, lectura_automatica_i2c)
 ventana.mainloop()
