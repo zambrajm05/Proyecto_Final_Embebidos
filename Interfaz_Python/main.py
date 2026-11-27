@@ -673,24 +673,24 @@ panel_i2c.grid(
 ctk.CTkLabel(
     panel_i2c,
     text="Expansores de puertos PCF8574",
-    font=("Arial", 20, "bold")
-).pack(pady=5)
+    font=("Arial", 18, "bold"), height=24
+).pack(pady=1)
 
 ctk.CTkLabel(
     panel_i2c,
     text="I2C1 | SCL: PB6 | SDA: PB7 | 100 kHz",
-    text_color="gray"
+    text_color="gray", height=20
 ).pack()
 
 fila_i2c = ctk.CTkFrame(panel_i2c)
-fila_i2c.pack(fill="x", padx=5, pady=8)
+fila_i2c.pack(fill="x", padx=5, pady=2)
 
 ctk.CTkButton(
     fila_i2c,
     text="Escanear I2C",
     width=120,
     command=escanear_i2c
-).pack(side="left", padx=5, pady=8)
+).pack(side="left", padx=5, pady=2)
 
 selector_i2c = ctk.CTkComboBox(
     fila_i2c,
@@ -716,16 +716,17 @@ ctk.CTkButton(
 
 auto_i2c = ctk.BooleanVar(value=False)
 ctk.CTkCheckBox(panel_i2c, text="Lectura automática (250 ms)",
-                variable=auto_i2c).pack(pady=3)
+                variable=auto_i2c, height=22).pack(pady=1)
 ctk.CTkLabel(panel_i2c, text="0x21: P0 encender | P1 apagar | P2 invertir (entradas protegidas)",
-             text_color="gray").pack(pady=2)
+             text_color="gray", height=20).pack(pady=0)
 
 estado_i2c = ctk.CTkLabel(
     panel_i2c,
     text="Sin dispositivo seleccionado",
     text_color="gray"
 )
-estado_i2c.pack(pady=3)
+estado_i2c.configure(height=20)
+estado_i2c.pack(pady=0)
 
 
 # ==========================================
@@ -737,7 +738,7 @@ panel_pines = ctk.CTkFrame(
 )
 
 panel_pines.pack(
-    fill="x", padx=5, pady=5
+    fill="x", padx=5, pady=2
 )
 
 for columna in range(4):
@@ -754,20 +755,20 @@ for i in range(8):
         column=i % 4,
         sticky="nsew",
         padx=4,
-        pady=4
+        pady=2
     )
 
     ctk.CTkLabel(
         tarjeta,
         text=f"P{i}",
-        font=("Arial", 17, "bold")
-    ).pack(pady=(5, 0))
+        font=("Arial", 15, "bold"), height=20
+    ).pack(pady=(2, 0))
 
     indicador = ctk.CTkLabel(
         tarjeta,
         text="--",
         text_color="gray",
-        font=("Arial", 13, "bold")
+        font=("Arial", 13, "bold"), height=20
     )
     indicador.pack()
 
@@ -776,7 +777,7 @@ for i in range(8):
     latch = ctk.CTkLabel(
         tarjeta,
         text="Salida: --",
-        text_color="gray"
+        text_color="gray", height=18
     )
     latch.pack()
     indicadores_latch.append(latch)
@@ -784,12 +785,12 @@ for i in range(8):
     fila = ctk.CTkFrame(
         tarjeta, fg_color="transparent"
     )
-    fila.pack(pady=3)
+    fila.pack(pady=(1, 3))
 
     ctk.CTkButton(
         fila,
         text="1",
-        width=40,
+        width=32, height=24,
         fg_color="#15803d",
         command=lambda n=i: comando_pcf(0x90 + n)
     ).pack(side="left", padx=2)
@@ -797,18 +798,18 @@ for i in range(8):
     ctk.CTkButton(
         fila,
         text="0",
-        width=40,
+        width=32, height=24,
         fg_color="#b91c1c",
         command=lambda n=i: comando_pcf(0x98 + n)
     ).pack(side="left", padx=2)
 
     ctk.CTkButton(
-        tarjeta,
+        fila,
         text="Toggle",
-        width=90,
+        width=58, height=24,
         fg_color="#7c3aed",
         command=lambda n=i: comando_pcf(0xA0 + n)
-    ).pack(pady=(2, 6))
+    ).pack(side="left", padx=2)
 
 
 # ==========================================
@@ -818,19 +819,19 @@ for i in range(8):
 panel_byte = ctk.CTkFrame(panel_i2c)
 
 panel_byte.pack(
-    fill="x", padx=5, pady=5
+    fill="x", padx=5, pady=2
 )
 
 ctk.CTkLabel(
     panel_byte,
     text="Control de byte",
-    font=("Arial", 16, "bold")
-).pack(pady=5)
+    font=("Arial", 15, "bold"), height=20
+).pack(pady=1)
 
 fila_byte = ctk.CTkFrame(
     panel_byte, fg_color="transparent"
 )
-fila_byte.pack(pady=5)
+fila_byte.pack(pady=1)
 
 ctk.CTkButton(
     fila_byte,
@@ -863,7 +864,7 @@ ctk.CTkButton(
 fila_valores = ctk.CTkFrame(
     panel_byte, fg_color="transparent"
 )
-fila_valores.pack(pady=5)
+fila_valores.pack(pady=1)
 
 valor_hex = ctk.CTkLabel(
     fila_valores,
@@ -1411,7 +1412,7 @@ ctk.CTkButton(
 
 registro = ctk.CTkTextbox(
     panel_registro,
-    height=55,
+    height=85,
     font=("Consolas", 12),
     wrap="word"
 )
@@ -1423,6 +1424,53 @@ registro.grid(
 )
 
 registro.configure(state="disabled")
+
+# Altura ajustable del registro, sin cambiar la adquisición.
+control_altura = ctk.CTkFrame(panel_registro, fg_color="transparent")
+control_altura.grid(row=0, column=0, sticky="e", padx=10)
+ctk.CTkLabel(control_altura, text="Altura del registro").pack(side="left", padx=5)
+slider_registro = ctk.CTkSlider(
+    control_altura, from_=45, to=220, number_of_steps=35, width=110,
+    command=lambda altura: registro.configure(height=int(altura))
+)
+slider_registro.set(85)
+slider_registro.pack(side="left", padx=5)
+
+# Interceptar la rueda antes de los manejadores globales de CustomTkinter.
+# Cada panel desplaza únicamente su propio canvas.
+def habilitar_rueda(panel, nombre):
+    etiqueta = "RuedaPanel_" + nombre
+    canvas = panel._parent_canvas
+
+    def desplazar(evento):
+        if not canvas.winfo_ismapped():
+            return
+        delta = getattr(evento, "delta", 0)
+        if getattr(evento, "num", None) == 4:
+            pasos = -1
+        elif getattr(evento, "num", None) == 5:
+            pasos = 1
+        elif delta:
+            pasos = -int(delta / 120) or (-1 if delta > 0 else 1)
+        else:
+            return
+        canvas.yview_scroll(pasos * 3, "units")
+        return "break"
+
+    def etiquetar(widget):
+        tags = widget.bindtags()
+        if etiqueta not in tags:
+            widget.bindtags((etiqueta,) + tags)
+        for hijo in widget.winfo_children():
+            etiquetar(hijo)
+
+    for evento in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+        ventana.bind_class(etiqueta, evento, desplazar)
+    etiquetar(canvas)
+
+for nombre, panel in (("GPIO", panel_gpio), ("I2C", panel_i2c),
+                      ("PWM", panel_pwm), ("ADC", panel_adc), ("FFT", panel_fft)):
+    habilitar_rueda(panel, nombre)
 
 
 # ==========================================
