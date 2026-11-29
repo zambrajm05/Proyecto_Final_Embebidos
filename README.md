@@ -12,6 +12,7 @@ El proyecto consiste en una estación de adquisición y control desarrollada con
 - Generación de PWM en dos canales con frecuencia y ciclo de trabajo ajustables.
 - Adquisición de dos canales analógicos mediante ADC y DMA.
 - Visualización de señales en tiempo real y análisis de frecuencia mediante FFT.
+- Selección de frecuencia de muestreo y ventana para el análisis espectral.
 - Registro de comandos y respuestas de la comunicación USB.
 
 ## Hardware utilizado
@@ -32,11 +33,15 @@ Proyecto_Final_Embebidos/
 ├── Interfaz_Python/
 │   ├── main.py
 │   └── requirements.txt
+├── Informe_Tecnico/
+│   └── Proyecto_Final_Embebidos.pdf
+├── Video_Demostrativo/
+│   └── Video_Embebidos.mp4
 ├── .gitignore
 └── README.md
 ```
 
-La carpeta `Firmware_STM32` contiene el proyecto completo de STM32CubeIDE, mientras que `Interfaz_Python` contiene la aplicación gráfica y sus dependencias.
+La carpeta `Firmware_STM32` contiene el proyecto completo de STM32CubeIDE, mientras que `Interfaz_Python` contiene la aplicación gráfica y sus dependencias. Las carpetas `Informe_Tecnico` y `Video_Demostrativo` contienen la documentación y la evidencia audiovisual del funcionamiento del sistema.
 
 ## Instalación y ejecución
 
@@ -79,9 +84,31 @@ python Interfaz_Python/main.py
 
 Una vez abierta la interfaz, conectar la Black Pill mediante USB, seleccionar el puerto COM correspondiente y presionar el botón de conexión.
 
-## Documentación
+## Documentación y evidencias
 
-El diseño del sistema, las conexiones eléctricas, el protocolo de comunicación y los resultados experimentales se describirán en el informe técnico del proyecto.
+### Informe técnico
+
+El informe técnico, elaborado en formato IEEE, presenta el diseño del sistema, las conexiones eléctricas, la configuración de los periféricos, el protocolo de comunicación, los cálculos teóricos y los resultados experimentales.
+
+[Consultar informe técnico (PDF)](Informe_Tecnico/Proyecto_Final_Embebidos.pdf)
+
+### Video demostrativo
+
+El video presenta el montaje físico y demuestra el funcionamiento de la comunicación USB CDC, el control GPIO, los expansores I2C, la generación PWM, la adquisición ADC y el análisis FFT.
+
+[Consultar video demostrativo (MP4)](Video_Demostrativo/Video_Embebidos.mp4)
+
+## Estado del proyecto
+
+- [x] Desarrollo del firmware STM32.
+- [x] Desarrollo de la interfaz gráfica.
+- [x] Implementación del montaje físico.
+- [x] Integración y comunicación USB CDC.
+- [x] Validación experimental de los periféricos.
+- [x] Elaboración del informe técnico.
+- [x] Grabación del video demostrativo.
+
+**Estado: implementación finalizada y funcionamiento validado experimentalmente.**
 
 ## Autor
 
